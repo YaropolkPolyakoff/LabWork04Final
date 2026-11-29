@@ -256,16 +256,61 @@ namespace InfoTheoryLab
             this.tableLayoutResults.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 28F));
             this.tableLayoutResults.Size     = new System.Drawing.Size(956, 84);
             this.tableLayoutResults.TabIndex = 2;
-            SetupResultLabel(this.lblMsgLength,       "Длина сообщения L:",          bold: true);
-            SetupResultLabel(this.lblMsgLengthVal,     "—",                          bold: false, value: true);
-            SetupResultLabel(this.lblAlphabetSize,    "Объём алфавита n:",           bold: true);
-            SetupResultLabel(this.lblAlphabetSizeVal,  "—",                          bold: false, value: true);
-            SetupResultLabel(this.lblSumProb,         "Сумма вероятностей Σp:",      bold: true);
-            SetupResultLabel(this.lblSumProbVal,       "—",                          bold: false, value: true);
-            SetupResultLabel(this.lblEntropy,         "Энтропия H(X) [бит/символ]:", bold: true);
-            SetupResultLabel(this.lblEntropyVal,       "—",                          bold: false, value: true);
-            SetupResultLabel(this.lblTotalInfo,       "Количество информации I [бит]:", bold: true);
-            SetupResultLabel(this.lblTotalInfoVal,     "—",                          bold: false, value: true);
+            this.lblMsgLength.AutoSize  = true;
+            this.lblMsgLength.Dock      = System.Windows.Forms.DockStyle.Fill;
+            this.lblMsgLength.Font      = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblMsgLength.Text      = "Длина сообщения L:";
+            this.lblMsgLength.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblMsgLengthVal.AutoSize  = true;
+            this.lblMsgLengthVal.Dock      = System.Windows.Forms.DockStyle.Fill;
+            this.lblMsgLengthVal.Font      = new System.Drawing.Font("Consolas", 10F);
+            this.lblMsgLengthVal.ForeColor = System.Drawing.Color.DarkBlue;
+            this.lblMsgLengthVal.Text      = "—";
+            this.lblMsgLengthVal.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblAlphabetSize.AutoSize  = true;
+            this.lblAlphabetSize.Dock      = System.Windows.Forms.DockStyle.Fill;
+            this.lblAlphabetSize.Font      = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblAlphabetSize.Text      = "Объём алфавита n:";
+            this.lblAlphabetSize.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblAlphabetSizeVal.AutoSize  = true;
+            this.lblAlphabetSizeVal.Dock      = System.Windows.Forms.DockStyle.Fill;
+            this.lblAlphabetSizeVal.Font      = new System.Drawing.Font("Consolas", 10F);
+            this.lblAlphabetSizeVal.ForeColor = System.Drawing.Color.DarkBlue;
+            this.lblAlphabetSizeVal.Text      = "—";
+            this.lblAlphabetSizeVal.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblSumProb.AutoSize  = true;
+            this.lblSumProb.Dock      = System.Windows.Forms.DockStyle.Fill;
+            this.lblSumProb.Font      = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblSumProb.Text      = "Сумма вероятностей Σp:";
+            this.lblSumProb.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblSumProbVal.AutoSize  = true;
+            this.lblSumProbVal.Dock      = System.Windows.Forms.DockStyle.Fill;
+            this.lblSumProbVal.Font      = new System.Drawing.Font("Consolas", 10F);
+            this.lblSumProbVal.ForeColor = System.Drawing.Color.DarkBlue;
+            this.lblSumProbVal.Text      = "—";
+            this.lblSumProbVal.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblEntropy.AutoSize  = true;
+            this.lblEntropy.Dock      = System.Windows.Forms.DockStyle.Fill;
+            this.lblEntropy.Font      = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblEntropy.Text      = "Энтропия H(X) [бит/символ]:";
+            this.lblEntropy.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblEntropyVal.AutoSize  = true;
+            this.lblEntropyVal.Dock      = System.Windows.Forms.DockStyle.Fill;
+            this.lblEntropyVal.Font      = new System.Drawing.Font("Consolas", 10F);
+            this.lblEntropyVal.ForeColor = System.Drawing.Color.DarkBlue;
+            this.lblEntropyVal.Text      = "—";
+            this.lblEntropyVal.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblTotalInfo.AutoSize  = true;
+            this.lblTotalInfo.Dock      = System.Windows.Forms.DockStyle.Fill;
+            this.lblTotalInfo.Font      = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblTotalInfo.Text      = "Количество информации I [бит]:";
+            this.lblTotalInfo.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblTotalInfoVal.AutoSize  = true;
+            this.lblTotalInfoVal.Dock      = System.Windows.Forms.DockStyle.Fill;
+            this.lblTotalInfoVal.Font      = new System.Drawing.Font("Consolas", 10F);
+            this.lblTotalInfoVal.ForeColor = System.Drawing.Color.DarkBlue;
+            this.lblTotalInfoVal.Text      = "—";
+            this.lblTotalInfoVal.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // ════════════════════════════════════════════════════════
             //  TAB 2  — Канал с шумами
             // ════════════════════════════════════════════════════════
@@ -352,6 +397,8 @@ namespace InfoTheoryLab
                 | System.Windows.Forms.AnchorStyles.Bottom
                 | System.Windows.Forms.AnchorStyles.Left
                 | System.Windows.Forms.AnchorStyles.Right;
+            this.dgvChannelMatrix.AllowUserToAddRows    = false;
+            this.dgvChannelMatrix.AllowUserToDeleteRows = false;
             this.dgvChannelMatrix.AutoSizeColumnsMode         = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvChannelMatrix.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvChannelMatrix.Font            = new System.Drawing.Font("Consolas", 9.5F);
@@ -397,14 +444,50 @@ namespace InfoTheoryLab
             this.tableLayoutNoisy.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 28F));
             this.tableLayoutNoisy.Size     = new System.Drawing.Size(800, 56);
             this.tableLayoutNoisy.TabIndex = 0;
-            SetupResultLabel(this.lblMatrixSum,        "Сумма эл-тов матрицы:",              bold: true);
-            SetupResultLabel(this.lblMatrixSumVal,      "—",                                 bold: false, value: true);
-            SetupResultLabel(this.lblMaxEntropy,       "H_max [бит/символ]:",                bold: true);
-            SetupResultLabel(this.lblMaxEntropyVal,     "—",                                 bold: false, value: true);
-            SetupResultLabel(this.lblSourceEntropy,    "H(X) фактическое [бит/символ]:",     bold: true);
-            SetupResultLabel(this.lblSourceEntropyVal,  "—",                                 bold: false, value: true);
-            SetupResultLabel(this.lblUnderload,        "Недогрузка ΔH / D [бит/сим / %]:",  bold: true);
-            SetupResultLabel(this.lblUnderloadVal,      "—",                                 bold: false, value: true);
+            this.lblMatrixSum.AutoSize  = true;
+            this.lblMatrixSum.Dock      = System.Windows.Forms.DockStyle.Fill;
+            this.lblMatrixSum.Font      = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblMatrixSum.Text      = "Сумма эл-тов матрицы:";
+            this.lblMatrixSum.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblMatrixSumVal.AutoSize  = true;
+            this.lblMatrixSumVal.Dock      = System.Windows.Forms.DockStyle.Fill;
+            this.lblMatrixSumVal.Font      = new System.Drawing.Font("Consolas", 10F);
+            this.lblMatrixSumVal.ForeColor = System.Drawing.Color.DarkBlue;
+            this.lblMatrixSumVal.Text      = "—";
+            this.lblMatrixSumVal.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblMaxEntropy.AutoSize  = true;
+            this.lblMaxEntropy.Dock      = System.Windows.Forms.DockStyle.Fill;
+            this.lblMaxEntropy.Font      = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblMaxEntropy.Text      = "H_max [бит/символ]:";
+            this.lblMaxEntropy.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblMaxEntropyVal.AutoSize  = true;
+            this.lblMaxEntropyVal.Dock      = System.Windows.Forms.DockStyle.Fill;
+            this.lblMaxEntropyVal.Font      = new System.Drawing.Font("Consolas", 10F);
+            this.lblMaxEntropyVal.ForeColor = System.Drawing.Color.DarkBlue;
+            this.lblMaxEntropyVal.Text      = "—";
+            this.lblMaxEntropyVal.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblSourceEntropy.AutoSize  = true;
+            this.lblSourceEntropy.Dock      = System.Windows.Forms.DockStyle.Fill;
+            this.lblSourceEntropy.Font      = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblSourceEntropy.Text      = "H(X) фактическое [бит/символ]:";
+            this.lblSourceEntropy.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblSourceEntropyVal.AutoSize  = true;
+            this.lblSourceEntropyVal.Dock      = System.Windows.Forms.DockStyle.Fill;
+            this.lblSourceEntropyVal.Font      = new System.Drawing.Font("Consolas", 10F);
+            this.lblSourceEntropyVal.ForeColor = System.Drawing.Color.DarkBlue;
+            this.lblSourceEntropyVal.Text      = "—";
+            this.lblSourceEntropyVal.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblUnderload.AutoSize  = true;
+            this.lblUnderload.Dock      = System.Windows.Forms.DockStyle.Fill;
+            this.lblUnderload.Font      = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblUnderload.Text      = "Недогрузка ΔH / D [бит/сим / %]:";
+            this.lblUnderload.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblUnderloadVal.AutoSize  = true;
+            this.lblUnderloadVal.Dock      = System.Windows.Forms.DockStyle.Fill;
+            this.lblUnderloadVal.Font      = new System.Drawing.Font("Consolas", 10F);
+            this.lblUnderloadVal.ForeColor = System.Drawing.Color.DarkBlue;
+            this.lblUnderloadVal.Text      = "—";
+            this.lblUnderloadVal.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.lblSourceProbsCaption.AutoSize  = true;
             this.lblSourceProbsCaption.Font      = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.lblSourceProbsCaption.Location  = new System.Drawing.Point(820, 24);
@@ -455,19 +538,6 @@ namespace InfoTheoryLab
             this.tableLayoutNoisy.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
-        }
-        // Helper used inside InitializeComponent — not a designer pattern, lives here for brevity.
-        private static void SetupResultLabel(System.Windows.Forms.Label lbl,
-            string text, bool bold, bool value = false)
-        {
-            lbl.AutoSize  = true;
-            lbl.Dock      = System.Windows.Forms.DockStyle.Fill;
-            lbl.Font      = bold
-                ? new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold)
-                : new System.Drawing.Font("Consolas", 10F);
-            if (value) lbl.ForeColor = System.Drawing.Color.DarkBlue;
-            lbl.Text      = text;
-            lbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
         }
         // ── Field declarations ─────────────────────────────────────────────
         private System.Windows.Forms.StatusStrip           statusStrip;
